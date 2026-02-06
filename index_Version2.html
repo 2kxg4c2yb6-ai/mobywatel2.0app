@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mObywatel 2.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- STRONA LOGOWANIA -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="logo">mObywatel 2.0</div>
+            <h1>Logowanie</h1>
+            <form id="loginForm">
+                <input type="text" id="username" placeholder="Nazwa użytkownika" required>
+                <input type="password" id="password" placeholder="Hasło" required>
+                <button type="submit">Zaloguj się</button>
+            </form>
+            <p class="info-text">Demo: użytkownik / hasło123</p>
+        </div>
+    </div>
+
+    <!-- PANEL GŁÓWNY -->
+    <div id="mainPanel" class="page">
+        <div class="header">
+            <h1>Panel Główny</h1>
+            <button id="logoutBtn" class="logout-btn">Wyloguj</button>
+        </div>
+
+        <div class="container">
+            <!-- MENU NAWIGACJI -->
+            <div class="nav-menu">
+                <button class="nav-btn active" data-section="profile">Profil</button>
+                <button class="nav-btn" data-section="qr">Kod QR</button>
+                <button class="nav-btn" data-section="scanner">Skaner QR</button>
+            </div>
+
+            <!-- SEKCJA PROFILU -->
+            <div id="profile" class="section active">
+                <h2>Moje Dane</h2>
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label>Imię:</label>
+                        <input type="text" id="firstName" placeholder="Wpisz imię" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nazwisko:</label>
+                        <input type="text" id="lastName" placeholder="Wpisz nazwisko" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Numer PESEL:</label>
+                        <input type="text" id="pesel" placeholder="Wpisz PESEL" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Adres:</label>
+                        <input type="text" id="address" placeholder="Wpisz adres" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Telefon:</label>
+                        <input type="tel" id="phone" placeholder="Wpisz numer telefonu" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Zdjęcie:</label>
+                        <input type="file" id="profilePhoto" accept="image/*">
+                        <div id="photoPreview" class="photo-preview"></div>
+                    </div>
+                    <button type="submit" class="submit-btn">Zapisz dane</button>
+                </form>
+                <div id="savedData" class="saved-data"></div>
+            </div>
+
+            <!-- SEKCJA GENEROWANIA KODU QR -->
+            <div id="qr" class="section">
+                <h2>Wygeneruj Kod QR</h2>
+                <p>Twoje dane będą zakodowane w kodzie QR</p>
+                <button id="generateQrBtn" class="submit-btn">Wygeneruj Kod QR</button>
+                <div id="qrCode" class="qr-container"></div>
+                <button id="downloadQrBtn" class="submit-btn" style="display:none;">Pobierz kod QR</button>
+            </div>
+
+            <!-- SEKCJA SKANOWANIA KODU QR -->
+            <div id="scanner" class="section">
+                <h2>Skaner Kodu QR</h2>
+                <div id="videoContainer" class="video-container">
+                    <video id="video" playsinline></video>
+                    <canvas id="canvas" style="display:none;"></canvas>
+                </div>
+                <button id="startScanBtn" class="submit-btn">Włącz kamerę</button>
+                <button id="stopScanBtn" class="submit-btn" style="display:none;">Wyłącz kamerę</button>
+                <div id="scanResult" class="scan-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.4/jsQR.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
